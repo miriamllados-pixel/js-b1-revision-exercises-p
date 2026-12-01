@@ -109,21 +109,127 @@ const library = [
 
 //Escribe aquí tu solución / escriviu aquí la vostra solució:
 /********************* EX1 */
+/********************* EX1 */
 
+class magicBook {
+    constructor(title, author, genre, yearPublished, available) {
+        this.title = title;
+        this.author = author;
+        this.genre = genre;
+        this.yearPublished = yearPublished;
+        this.available = available;
+        this.magicSeal = magicBook.generateMagicSeal(title, author);
+    }
+
+    static generateMagicSeal(title, author) {
+        return (title.slice(0, 2) + author.slice(-2)).toUpperCase() + "MAGIC";
+    }
+
+    toggleAvailability() {
+        this.available = !this.available;
+    }
+}
+/********************* EX2 */
 /********************* EX2 */
 
+const mysticalBooks = library.map(book => {
+    const newBook = new magicBook(
+        book.title,
+        book.author,
+        book.genre,
+        book.yearPublished,
+        book.available
+    );
+
+    return newBook.magicSeal;
+});
+/********************* EX3 */
 /********************* EX3 */
 
+const fantasyBooksAfter1950 = library.filter(book =>
+    book.genre === "Fantasy" && book.yearPublished > 1950
+);
+/********************* EX4 */
 /********************* EX4 */
 
+function recursiveOracle(books, index = 0) {
+
+    if (index >= books.length) {
+        return 0;
+    }
+
+    if (books[index].available === true) {
+        return 1 + recursiveOracle(books, index + 1);
+    } else {
+        return recursiveOracle(books, index + 1);
+    }
+}
+/********************* EX5 */
 /********************* EX5 */
 
+function compareBooks(books) {
+
+    function findMostRecentBook() {
+        let recentBook = books[0];
+
+        for (let i = 1; i < books.length; i++) {
+            if (books[i].yearPublished > recentBook.yearPublished) {
+                recentBook = books[i];
+            }
+        }
+
+        return recentBook;
+    }
+
+    function findLongestTitleBook() {
+        let longestBook = books[0];
+
+        for (let i = 1; i < books.length; i++) {
+            if (books[i].title.length > longestBook.title.length) {
+                longestBook = books[i];
+            }
+        }
+
+        return longestBook;
+    }
+
+    return [findMostRecentBook(), findLongestTitleBook()];
+}
+/********************* EX6 */
 /********************* EX6 */
 
+function earliestPublication(...books) {
+
+    let oldestBook = books[0];
+
+    for (let i = 1; i < books.length; i++) {
+        if (books[i].yearPublished < oldestBook.yearPublished) {
+            oldestBook = books[i];
+        }
+    }
+
+    return oldestBook;
+}
+/********************* EX7 */
 /********************* EX7 */
 
+const clonedLibrary = [...library];
+
+clonedLibrary.push({
+    title: "The Little Prince",
+    author: "Antoine de Saint-Exupéry",
+    genre: "Fantasy",
+    yearPublished: 1943,
+    available: true
+});
+/********************* EX8 */
 /********************* EX8 */
 
+function invokeSerialization(book) {
+    return JSON.stringify(book);
+}
+
+const serializedBook = invokeSerialization(library[0]);
 /**
  * TEST
  * The purpose of this code is purely for TESTING PURPOSES, 
